@@ -1,0 +1,18 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: python-web-app-repo
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: https://github.com/your-github-username/python-web-app.git
+  branch: main
+  ref:
+    branch: main
+  ignore: |
+    # Exclude unnecessary files from reconciliation
+    .github/
+    README.md
+    LICENSE
+  secretRef:
+    name: flux-git-auth
